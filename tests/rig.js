@@ -27,7 +27,7 @@ export const mode = (module, dirname = module.source.dirname) => ({
   module: { ...module, source: { ...module.source, dirname } },
 });
 
-export async function mount() {
+export async function mount({ modes = [] } = {}) {
   const domain = await accio("@assembly/domain/assembly");
   const held = await datamap(descriptors);
   const { orm } = held;
@@ -36,7 +36,7 @@ export async function mount() {
   for (const each of twitches) runtime.graft(each);
   runtime.branch("/after").use(shard.datamap.detached(held));
   held.registerSubscriber(runtime);
-  const traits = Object.fromEntries(Object.keys(sets.traits).map((kind) => [kind, gather(domain, [], kind)]));
+  const traits = Object.fromEntries(Object.keys(sets.traits).map((kind) => [kind, gather(domain, modes, kind)]));
   const entities = { ...held.entities, ...strike(mint({ slug: DAEMON, kinds: sets.traits, traits }), em, sets.traits) };
 
   em.create(DaemonEntity, { slug: DAEMON, mask: { manifest: { type: "daemon", slug: DAEMON } } });
@@ -67,5 +67,5 @@ export async function mount() {
     return seated;
   };
 
-  return { daemon, entities, orm, em, user, literal: entities.literal, domain, install, close: () => orm.close() };
+  return { daemon, entities, orm, em, user, literal: entities.literal, domain, seat, install, close: () => orm.close() };
 }

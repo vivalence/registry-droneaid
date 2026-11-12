@@ -4,14 +4,22 @@
     "slug": "droneaid",
     "version": "0.0.1"
   },
+  "clients": [
+    {
+      "manifest": { "type": "client", "slug": "anima", "traits": ["HOME"] },
+      "statics": { "serve": "${VIVA_CLIENT_ANIMA_SERVE}" },
+      "trait": { "HOME": { "reference": "/daemon/droneaid/mode/home/workshop" } }
+    },
+    { "manifest": { "type": "client", "slug": "ghost" }, "modes": ["@commons/home/console"] }
+  ],
   "daemons": [
     {
       "manifest": {
         "type": "daemon",
         "slug": "droneaid",
-        "version": "0.0.3",
+        "version": "0.0.4",
         "name": "DroneAid",
-        "description": "The workshop: the assembly domain, the drone and its build guide as rows installed from this package, the importer that reads a blend into them, the editors and the player.",
+        "description": "The workshop: the assembly domain, the drone and its build guide as rows installed from this package, the importer that reads a blend into them, the editors and the player, the events and the home a terminal lands on.",
         "icon": {
           "emoji": "🛠️"
         }
@@ -22,12 +30,14 @@
         "@assembly/topology/placement",
         "@assembly/topology/step",
         "@assembly/topology/guide",
+        "@droneaid/topology/event",
         "@droneaid/topography/models",
         "@droneaid/topography/guides",
-        "@assembly/editor/import",
-        "@assembly/editor/assembly",
-        "@assembly/editor/guide",
-        "@assembly/player/guide",
+        "@assembly/model/import",
+        "@assembly/model/editor",
+        "@assembly/guide/editor",
+        "@assembly/guide/player",
+        "@droneaid/home/workshop",
         "@commons/dashboard/dataspace"
       ]
     }
